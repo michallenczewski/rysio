@@ -1447,7 +1447,7 @@ function renderKeys() {
 }
 
 /* ---------- podpowiedzi z opisem skrótu (⌘/⌥ na Macu, Ctrl/Alt w Windows) ----------
-   Wytyczne interakcji §6: pojawia się po 1,5 s bez ruchu, na sąsiednim przycisku (do 0,4 s po zniknięciu poprzedniej) od razu;
+   Wytyczne interakcji §6: pojawia się po 0,5 s bez ruchu, na sąsiednim przycisku (do 0,4 s po zniknięciu poprzedniej) od razu;
    znika przy zjechaniu, kliknięciu i kółku. Przy pionowym pasku narzędzi stoi z boku, w pasku dolnym nad przyciskiem. */
 let tipEl = null, tipFor = null, tipT = 0, tipLast = 0;
 function tipShow(b) {
@@ -1471,7 +1471,7 @@ function tipHide() { clearTimeout(tipT); if (tipEl) tipLast = Date.now(); tipFor
 document.addEventListener('mouseover', e => {
   const b = e.target.closest && e.target.closest('[data-tip]'); if (!b || tipFor === b || !b.dataset.tip) return;
   tipHide(); tipFor = b;
-  tipT = setTimeout(() => { if (tipFor === b && b.isConnected) tipShow(b); }, Date.now() - tipLast < 400 ? 0 : 1500);
+  tipT = setTimeout(() => { if (tipFor === b && b.isConnected) tipShow(b); }, Date.now() - tipLast < 400 ? 0 : 500);
 });
 document.addEventListener('mouseout', e => {
   const b = e.target.closest && e.target.closest('[data-tip]'); if (!b || tipFor !== b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
